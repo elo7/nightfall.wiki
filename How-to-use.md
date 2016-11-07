@@ -11,7 +11,8 @@ The tasks to be performed mandatorily need to be annotated with `Task`, otherwis
 2. [Dependency injection on Spark jobs](#dependency-injection-on-spark-jobs)
 3. [Persistent utilities for RDD consuming](#persistent-utilities-for-RDD-consuming)
 4. [Reporter](#reporter)
-5. [Processing files for batch](#processing-files-for-batch)
+5. [JobHistory](#job-history)
+6. [Processing files for batch](#processing-files-for-batch)
 
 ## Hello World
 
@@ -192,14 +193,14 @@ public class MyBeanRDDPairTask implements StreamTaskProcessor<DataPoint<String>>
 
 [View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/rddpair/relational)
 
-## Configurations
+#### Configurations
 
 * **database.url**: connection address with the database example: ``jdbc:postgresql://localhost:5432/my_db?currentSchema=schema``.
 * **database.driver.class**: driver jdbc, exemple: ``org.postgresql.Driver``.
 * **database.user**: user database access.
 * **database.pass**: user password, optional.
 
-## Multiple DataSources
+#### Multiple DataSources
 
 If there is the need for different databases connection, simply create a new class that implements [DataBaseConfiguration](src/main/java/com/elo7/nightfall/persistence/relational/DataBaseConfiguration.java) and use it on [DBIFactory](src/main/java/com/elo7/nightfall/persistence/relational/DBIFactory.java).
 
@@ -281,7 +282,7 @@ public class MyBeanCassandraRDDPairTask implements StreamTaskProcessor<DataPoint
 
 [View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/rddpair/cassandra)
 
-## Configurations
+#### Configurations
 
 Configuration parameters with Cassandra:
 
@@ -294,7 +295,7 @@ Configuration parameters with Cassandra:
 * **cassandra.batch.size**: maximum size of items to be sent to the [CassandraConsumer](src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConsumer.java). Default: ``10000`.
 * **cassandra.batch.split.enabled**: enables the split of past items to [CassandraConsumer](src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConsumer.java). See **cassandra.batch.size** to define batch size. Default: ``false``.
 
-## Multiple DataSources
+#### Multiple DataSources
 
 If there is the need for different Cassandra Connection (multiple keyspaces for example), simply create a new class that implements [CassandraConfiguration](src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConfiguration.java).
 
@@ -324,6 +325,30 @@ Subtitle:
  * **reporter.statsd.prefix**: metric prefix, default ``spark``.
  * **reporter.enabled**: enables sending metrics, default ``true``.
  * **reporter.class**: implementation of reporter to be used, default ``com.elo7.nightfall.di.providers.reporter.console.ConsoleReporterFactory``.
+
+## JobHistory
+
+For batch jobs is possible to enable the execution history to be persisted in a database. Nightfall supports Cassandra by default. Custom storage can be implemented by setting the repository class implementation configuration ``batch.history.repository``.
+
+The job history will save the batch duration (start and end date time), application name and all the configurations used by the job.
+
+**Configurations**:
+
+ * **batch.history.repository**: repository implementation class. Default: ``com.elo7.nightfall.di.executors.batch.ConsoleJobHistory``.
+
+### Cassandra JobHistory Repository
+
+Implementation to persist job history in Cassandra. To use it set ``batch.history.repository`` to ``com.elo7.nightfall.di.executors.batch.CassandraJobRepository``.
+
+**Configurations**:
+
+* **batch.cassandra.hosts**: list of hosts to connect with Cassandra. Example: ``node-a,node-b,node-c``.
+* **batch.cassandra.port**: connection port with the hosts, default: ``9042``.
+* **batch.cassandra.user**: connection user, optional.
+* **batch.cassandra.password**: user password, optional.
+* **batch.cassandra.keyspace**: keyspace is equivalent to the relational database schema. Mandatory.
+* **batch.cassandra.datacenter**: data center name It is used to identify a cluster, optional.
+* **batch.cassandra.history.ttl.days**: time to live in days of each job history entry. Default: ``7``. 
 
 ## Processing files for batch
 [FileRDD](src/main/java/com/elo7/nightfall/di/providers/file/FileRDD.java) provides data points from the reading of S3 files, file system or HDFS. Its the `Batch` **provider**.
