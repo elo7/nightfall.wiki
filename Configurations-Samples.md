@@ -85,10 +85,10 @@ file.source=/tmp/example
 #file.filter.name.window.date.end=2016-10-25
 
 # Batch
-# If you want to store the settings what the job ran
-batch.history.enabled=false
+# If you want to store the settings of a job ran in Cassandra
+batch.history.class=com.elo7.nightfall.di.executors.batch.CassandraJobRepository
 
-# Batch - Job History
+# Cassandra - Job History
 batch.cassandra.hosts=cassandra.integration.vpc.elo7aws.com.br
 batch.cassandra.port=9042
 batch.cassandra.user=
