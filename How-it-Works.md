@@ -1,6 +1,6 @@
 1. [Dependency Injection](How-it-Works#dependency-injection)
-2. [Bootstrap](How-it-Works#Bootstrap)
-3. [Configurations](How-it-Works#Configurations)
+2. [Bootstrap](How-it-Works#bootstrap)
+3. [Configurations](How-it-Works#configurations)
 
 ## Dependency Injection
 
