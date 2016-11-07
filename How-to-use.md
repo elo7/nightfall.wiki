@@ -52,9 +52,9 @@ public class KafkaStreamingTask implements StreamTaskProcessor<DataPoint<String>
     }
 }
 ```
-[View source code for Stream](https://github.com/elo7/nightfall/blob/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/stream/helloworld)
+[View source code for Stream](https://github.com/elo7/nightfall/blob/master/examples/src/main/java/com/elo7/nightfall/examples/stream/helloworld)
 
-[View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/helloworld)
+[View source code for Batch](https://github.com/elo7/nightfall/tree/master/examples/src/main/java/com/elo7/nightfall/examples/batch/helloworld)
 
 ## Dependency injection on Spark jobs
 To inject dependencies on `Tasks` you just need to annotate the constructor with `@Inject`, just like that:
@@ -103,9 +103,9 @@ public class MyBean implements Serializable {
     }
 }
 ```
-[View source code for Stream](https://github.com/elo7/nightfall/blob/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/stream/injection)
+[View source code for Stream](https://github.com/elo7/nightfall/blob/master/examples/src/main/java/com/elo7/nightfall/examples/stream/injection)
 
-[View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/injection)
+[View source code for Batch](https://github.com/elo7/nightfall/tree/master/examples/src/main/java/com/elo7/nightfall/examples/batch/injection)
 
 ## Persistent utilities for RDD consuming
 We developed some utilities to persist an RDD, for **Relational** and **No Relational (Cassandra)** databases.
@@ -152,9 +152,9 @@ public class MyBeanRDDTask implements StreamTaskProcessor<DataPoint<String>> {
     }
 }
 ```
-[View source code for Stream](https://github.com/elo7/nightfall/blob/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/stream/rdd/relational)
+[View source code for Stream](https://github.com/elo7/nightfall/blob/master/examples/src/main/java/com/elo7/nightfall/examples/stream/rdd/relational)
 
-[View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/rdd/relational)
+[View source code for Batch](https://github.com/elo7/nightfall/tree/master/examples/src/main/java/com/elo7/nightfall/examples/batch/rdd/relational)
 
 *Note*: If use an `RDDConsumer` you do not have to worry about creating the connection.
 The `RelationalDataBaseRDDPairConsumer` use is the same of `RelationalDataBaseRDDConsumer` the difference is that it expects a key.
@@ -189,9 +189,9 @@ public class MyBeanRDDPairTask implements StreamTaskProcessor<DataPoint<String>>
     }
 }
 ```
-[View source code for Stream](https://github.com/elo7/nightfall/blob/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/stream/rddpair/relational)
+[View source code for Stream](https://github.com/elo7/nightfall/blob/master/examples/src/main/java/com/elo7/nightfall/examples/stream/rddpair/relational)
 
-[View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/rddpair/relational)
+[View source code for Batch](https://github.com/elo7/nightfall/tree/master/examples/src/main/java/com/elo7/nightfall/examples/batch/rddpair/relational)
 
 #### Configurations
 
@@ -247,9 +247,9 @@ public class MyBeanCassandraRDDTask implements StreamTaskProcessor<DataPoint<Str
     }
 }
 ```
-[View source code for Stream](https://github.com/elo7/nightfall/blob/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/stream/rdd/cassandra)
+[View source code for Stream](https://github.com/elo7/nightfall/blob/master/examples/src/main/java/com/elo7/nightfall/examples/stream/rdd/cassandra)
 
-[View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/rdd/cassandra)
+[View source code for Batch](https://github.com/elo7/nightfall/tree/master/examples/src/main/java/com/elo7/nightfall/examples/batch/rdd/cassandra)
 
 - `CassandraRDDPairConsumer`
 ```java
@@ -278,9 +278,9 @@ public class MyBeanCassandraRDDPairTask implements StreamTaskProcessor<DataPoint
     }
 }
 ```
-[View source code for Stream](https://github.com/elo7/nightfall/blob/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/stream/rddpair/cassandra)
+[View source code for Stream](https://github.com/elo7/nightfall/blob/master/examples/src/main/java/com/elo7/nightfall/examples/stream/rddpair/cassandra)
 
-[View source code for Batch](https://github.com/elo7/nightfall/tree/nightfall-os/examples/src/main/java/com/elo7/nightfall/examples/batch/rddpair/cassandra)
+[View source code for Batch](https://github.com/elo7/nightfall/tree/master/examples/src/main/java/com/elo7/nightfall/examples/batch/rddpair/cassandra)
 
 #### Configurations
 
