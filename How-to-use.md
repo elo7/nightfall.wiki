@@ -202,9 +202,9 @@ public class MyBeanRDDPairTask implements StreamTaskProcessor<DataPoint<String>>
 
 #### Multiple DataSources
 
-If there is the need for different databases connection, simply create a new class that implements [DataBaseConfiguration](src/main/java/com/elo7/nightfall/persistence/relational/DataBaseConfiguration.java) and use it on [DBIFactory](src/main/java/com/elo7/nightfall/persistence/relational/DBIFactory.java).
+If there is the need for different databases connection, simply create a new class that implements [DataBaseConfiguration](https://github.com/elo7/nightfall/blob/master/persistence/relational/src/main/java/com/elo7/nightfall/persistence/relational/DataBaseConfiguration.java) and use it on [DBIFactory](https://github.com/elo7/nightfall/blob/master/persistence/relational/src/main/java/com/elo7/nightfall/persistence/relational/DBIFactory.java).
 
-The default implementation is [DefaultDataBaseConfiguration](src/main/java/com/elo7/nightfall/persistence/relational/DefaultDataBaseConfiguration.java) which is injected by default.
+The default implementation is [DefaultDataBaseConfiguration](https://github.com/elo7/nightfall/blob/master/persistence/relational/src/main/java/com/elo7/nightfall/persistence/relational/DefaultDataBaseConfiguration.java) which is injected by default.
 
 
 ### No Relational (Cassandra)
@@ -217,7 +217,6 @@ public void persist(CassandraConfiguration configuration) {
   }
 }
 ```
-
 
 For Cassandra also we have a `Consumer` and `PairConsumer` and they are as follows:
 - `CassandraRDDConsumer`
@@ -292,14 +291,14 @@ Configuration parameters with Cassandra:
 * **cassandra.password**: user password, optional.
 * **cassandra.keyspace**: keyspace is equivalent to the relational database schema. Mandatory.
 * **cassandra.datacenter**: data center name It is used to identify a cluster, optional.
-* **cassandra.batch.size**: maximum size of items to be sent to the [CassandraConsumer](src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConsumer.java). Default: ``10000`.
-* **cassandra.batch.split.enabled**: enables the split of past items to [CassandraConsumer](src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConsumer.java). See **cassandra.batch.size** to define batch size. Default: ``false``.
+* **cassandra.batch.size**: maximum size of items to be sent to the [CassandraConsumer](https://github.com/elo7/nightfall/blob/master/persistence/cassandra/src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConsumer.java). Default: ``10000`.
+* **cassandra.batch.split.enabled**: enables the split of past items to [CassandraConsumer](https://github.com/elo7/nightfall/blob/master/persistence/cassandra/src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConsumer.java). See **cassandra.batch.size** to define batch size. Default: ``false``.
 
 #### Multiple DataSources
 
-If there is the need for different Cassandra Connection (multiple keyspaces for example), simply create a new class that implements [CassandraConfiguration](src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConfiguration.java).
+If there is the need for different Cassandra Connection (multiple keyspaces for example), simply create a new class that implements [CassandraConfiguration](https://github.com/elo7/nightfall/blob/master/persistence/cassandra/src/main/java/com/elo7/nightfall/persistence/cassandra/CassandraConfiguration.java).
 
-The default implementation is [DefaultCassandraConfiguration](src/main/java/com/elo7/nightfall/persistence/cassandra/DefaultCassandraConfiguration.java) and it is injected by default.
+The default implementation is [DefaultCassandraConfiguration](https://github.com/elo7/nightfall/blob/master/persistence/cassandra/src/main/java/com/elo7/nightfall/persistence/cassandra/DefaultCassandraConfiguration.java) and it is injected by default.
 
 ## Reporter
 Monitoring is automatically enabled:
@@ -351,7 +350,7 @@ Implementation to persist job history in Cassandra. To use it set ``batch.histor
 * **batch.cassandra.history.ttl.days**: time to live in days of each job history entry. Default: ``7``. 
 
 ## Processing files for batch
-[FileRDD](src/main/java/com/elo7/nightfall/di/providers/file/FileRDD.java) provides data points from the reading of S3 files, file system or HDFS. Its the `Batch` **provider**.
+[FileRDD](https://github.com/elo7/nightfall/blob/master/di/src/main/java/com/elo7/nightfall/di/providers/file/FileRDD.java) provides data points from the reading of S3 files, file system or HDFS. Its the `Batch` **provider**.
 
 ## Configurations
 
