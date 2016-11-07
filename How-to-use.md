@@ -22,7 +22,7 @@ First of all the main application to start the container:
 public class KafkaSimpleTest {
 
     public static void main(String[] args) {
-        NightfallApplication.run(KafkaSimpleIntegrationTest.class, args);
+        NightfallApplication.run(KafkaSimpleTest.class, args);
     }
 }
 ```
@@ -33,7 +33,7 @@ Task example what you want to inject:
 public class KafkaStreamingTask implements StreamTaskProcessor<DataPoint<String>> {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger LOGGER = LoggerFactory.getLogger(KafkaStreamingIntegrationTask.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(KafkaStreamingTask.class);
 
     @Override
     public void process(JavaDStream<DataPoint<String>> dataPointsStream) {
