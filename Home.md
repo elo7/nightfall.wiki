@@ -12,10 +12,10 @@ Welcome to the Nightfall documentation, this project aims to help the developmen
 # What is Nightfall for?
 
 Nightfall is for:
-- [Dependency injection on Spark jobs;](https://github.com/elo7/nightfall/wiki/Dependency-Injection)
-- [Persistent utilities for RDD consuming;](https://github.com/elo7/nightfall/wiki/Cassandra-Integration)
-- [Kafka consumers for Simple and High Level API;](https://github.com/elo7/nightfall/wiki/Kafka-Message-Consume)
-- [Processing files for batch;](https://github.com/elo7/nightfall/wiki/Processing-Files)
+- [Dependency injection on Spark jobs;](https://github.com/elo7/nightfall/wiki/how-to-use#dependency-injection-on-spark-jobs)
+- [Persistent utilities for RDD consuming;](https://github.com/elo7/nightfall/wiki/how-to-use#persistent-utilities-for-rdd-consuming)
+- [Kafka consumers for Simple and High Level API;](https://github.com/elo7/nightfall/wiki/kafka)
+- [Processing files for batch;](https://github.com/elo7/nightfall/wiki/how-to-use#processing-files-for-batch)
 
 # What problem does Nightfall solve?
 
