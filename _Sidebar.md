@@ -5,7 +5,7 @@
   - [Dependency injection on Spark jobs](how-to-use#dependency-injection-on-spark-jobs)
   - [Persistent utilities for RDD consuming](how-to-use#persistent-utilities-for-rdd-consuming)
   - [Reporter](how-to-use#reporter)
-  - [Job History](how-to-use#job-history)
+  - [Job History](how-to-use#jobhistory)
   - [Processing files for batch](how-to-use#processing-files-for-batch)
   - [Configurations Samples](configurations-samples)
 - [Kafka](kafka)
