@@ -9,7 +9,7 @@ You can add the Nightfall sub-modules like this:
 </dependency>
 
 ```
-###### Nightfall Relational Persistency
+###### Nightfall Cassandra Persistency
 ```xml
 <dependency>
     <groupId>com.elo7.nightfall</groupId>
@@ -18,7 +18,7 @@ You can add the Nightfall sub-modules like this:
 </dependency>
 ```
 
-###### Nightfall No Relational Cassandra
+###### Nightfall Relational Cassandra
 ```xml
 <dependency>
     <groupId>com.elo7.nightfall</groupId>
