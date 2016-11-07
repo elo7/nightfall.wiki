@@ -11,7 +11,7 @@ The tasks to be performed mandatorily need to be annotated with `Task`, otherwis
 2. [Dependency injection on Spark jobs](#dependency-injection-on-spark-jobs)
 3. [Persistent utilities for RDD consuming](#persistent-utilities-for-rdd-consuming)
 4. [Reporter](#reporter)
-5. [JobHistory](#job-history)
+5. [JobHistory](#jobhistory)
 6. [Processing files for batch](#processing-files-for-batch)
 
 ## Hello World
