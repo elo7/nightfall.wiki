@@ -21,7 +21,7 @@ All data read from Kafka are replicated in the checkpoints, at the coast of some
 
 [KafkaSimple](https://github.com/elo7/nightfall/blob/master/di/src/main/java/com/elo7/nightfall/di/providers/kafka/KafkaSimple.java) provides messages from Kafka, it creates a DStream.
 
-This provider uses the Kafka Simple API, which handle offsset control in a storage. The advantage of using Kafka Simple over High Level are better performance and better guarantees of message delivery, for more details see [Direct Approach](http://spark.apache.org/docs/latest/streaming-kafka-integration.html#approach-2-direct-approach-no-receivers).
+This provider uses the Kafka Simple API, which handle offsset control in a storage. The advantage of using Kafka Simple over High Level are better performance and better guarantees of message delivery, for more details see [Direct Approach](http://spark.apache.org/docs/latest/streaming-kafka-0-8-integration.html#approach-2-direct-approach-no-receivers).
 
 With this provider you do not need to use write ahead logs, as long as the kafka retention policy is long enough. Checkpoint is still required to recover from failures.
 
