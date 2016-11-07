@@ -95,5 +95,5 @@ batch.cassandra.user=
 batch.cassandra.password=
 batch.cassandra.keyspace=kafka
 batch.cassandra.datacenter=
-batch.history.ttl.days=7
+batch.cassandra.history.ttl.days=7
 ```
