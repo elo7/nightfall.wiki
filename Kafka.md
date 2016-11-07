@@ -2,7 +2,7 @@ Nightfall comes with support for reading messages from, it support Kafka until 0
 
 ## Kafka High Level
 
-[KafkaHighLevel](https://github.com/elo7/nightfall/blob/nightfall-os/di/src/main/java/com/elo7/nightfall/di/providers/kafka/KafkaHighLevel.java) provides messages from Kafka, it creates a DStream.
+[KafkaHighLevel](https://github.com/elo7/nightfall/blob/master/di/src/main/java/com/elo7/nightfall/di/providers/kafka/KafkaHighLevel.java) provides messages from Kafka, it creates a DStream.
 
 This provider uses the Kafka High Level API, which control offsets through Zookeeper. At least once guarantees can be achieved by enabling checkpoints and write ahead logs.
 
@@ -19,7 +19,7 @@ All data read from Kafka are replicated in the checkpoints, at the coast of some
 
 ## Kafka Simple
 
-[KafkaSimple](https://github.com/elo7/nightfall/blob/nightfall-os/di/src/main/java/com/elo7/nightfall/di/providers/kafka/KafkaSimple.java) provides messages from Kafka, it creates a DStream.
+[KafkaSimple](https://github.com/elo7/nightfall/blob/master/di/src/main/java/com/elo7/nightfall/di/providers/kafka/KafkaSimple.java) provides messages from Kafka, it creates a DStream.
 
 This provider uses the Kafka Simple API, which handle offsset control in a storage. The advantage of using Kafka Simple over High Level are better performance and better guarantees of message delivery, for more details see [Direct Approach](http://spark.apache.org/docs/latest/streaming-kafka-integration.html#approach-2-direct-approach-no-receivers).
 
@@ -68,7 +68,7 @@ The offset ranges are persisted with a task that is added as the last task to be
 
 When kafka offset range history is enabled, you will need to create the keyspace in cassandra and execute the migrations, thus all required tables will be created.
 
-For more information see [Migrations](../tree/nightfall-os/migrations).
+For more information see [Migrations](../tree/master/migrations).
 
 #### Dependencies
 
