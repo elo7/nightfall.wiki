@@ -1,4 +1,4 @@
-Nightfall comes with support for reading messages from, it support Kafka until 0.8.2 and both kafka client APIs.
+Nightfall comes with support for reading messages from, it supports Kafka until 0.8.2 and both kafka client APIs.
 
 ## Kafka High Level
 

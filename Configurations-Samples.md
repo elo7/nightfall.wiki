@@ -4,12 +4,12 @@
 To use a stream with relational database you will use this configurations:
 ```yml
 # Kafka Consumer
-kafka.brokers=192.168.99.100:9092
+kafka.brokers=localhost:9092
 kafka.topics=sample_events
 
 # If you want to control Kafka Offset in Cassandra
 kafka.offset.persistent=false
-kafka.cassandra.hosts=cassandra
+kafka.cassandra.hosts=localhost
 kafka.cassandra.keyspace=kafka
 kafka.cassandra.auto.migration=false
 kafka.cassandra.user=
@@ -19,7 +19,7 @@ kafka.cassandra.datacenter=
 # Stream Configurations
 stream.batch.interval.ms=15000
 stream.provider.converter=com.elo7.nightfall.di.providers.spark.stream.DataPointStreamContextConverter
-stream.checkpoint.directory=/Users/developer/dev/tmp/examples/HelloWorldJob
+stream.checkpoint.directory=/tmp/examples/HelloWorldJob
 
 # Monitoring config
 reporter.statsd.host=localhost
@@ -45,7 +45,7 @@ database.driver.class=org.postgresql.Driver
 To use stream with Cassandra you can change the `Relational Configuration` by those settings:
 ```yml
 # Cassandra Configuration
-cassandra.hosts=192.168.99.100
+cassandra.hosts=localhost
 cassandra.port=9042
 cassandra.keyspace=example
 cassandra.user=
@@ -64,7 +64,7 @@ reporter.class=com.elo7.nightfall.di.providers.reporter.statsd.StatsDReporterFac
 
 # Cassandra Configuration
 # Cassandra
-cassandra.hosts=192.168.99.100
+cassandra.hosts=localhost
 cassandra.port=9042
 cassandra.keyspace=example
 cassandra.user=
@@ -89,7 +89,7 @@ file.source=/tmp/example
 batch.history.class=com.elo7.nightfall.di.executors.batch.CassandraJobRepository
 
 # Cassandra - Job History
-batch.cassandra.hosts=cassandra.integration.vpc.elo7aws.com.br
+batch.cassandra.hosts=localhost
 batch.cassandra.port=9042
 batch.cassandra.user=
 batch.cassandra.password=
