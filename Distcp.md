@@ -47,14 +47,14 @@ Considering the destination as ``/tmp/distcp``, we have the following structure:
   * **MONTH**: Performs the download of the month DataPoints informed on property `distcp.window.date.end`
 
 #### Example for download day 15,16 e 17 of may de 2016
-```shell
+```properties
 distcp.window.size.days=3
 distcp.window.date.end=2016-05-17
 distcp.window.type=DAY
 ```
 
 #### Example to download the entire month of January 2016
-```shell
+```properties
 distcp.window.date.end=2016-01-17
 distcp.window.type=MONTH
 ```
