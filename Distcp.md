@@ -32,7 +32,7 @@ Considering the destination as ``/tmp/distcp``, we have the following structure:
 
 ## Base configurations:
 
-* **aws.region**: region where the bucket, optional. Example: ``aws.region=sa-east-1``.
+* **aws.region**: region where the bucket, optional. Example: ``aws.region=us-east-1``.
 * **aws.access.key**: AWS access key, optional. Example: ``aws.access.key=SECRET_ID``.
 * **aws.secret.key**: AWS secret key, optional. Example: ``aws.secret.key=SECRET_KEY``.
 * **aws.s3.bucket**: bucket from which the data will be read, required. Example: ``aws.s3.bucket=my-bucket.mycompany.com``.
