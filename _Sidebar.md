@@ -10,4 +10,5 @@
   - [Configurations Samples](configurations-samples)
 - [Kafka](kafka)
 - [Customizing](customizing)
+- [Distcp](distcp)
 - [FAQ](faq)

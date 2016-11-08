@@ -72,4 +72,4 @@ For more information see [Migrations](../tree/master/migrations).
 
 #### Dependencies
 
-``nightfall-persistence-cassandra`` and ``nightfall-persistence-relational`` are provided and should be added with compile score based on the persistency option that you choose. These dependencies aren't optional due the lack of support with gradle: [GRADLE-1749](https://issues.gradle.org/browse/GRADLE-1749).
+``nightfall-persistence-cassandra`` and ``nightfall-persistence-relational`` are provided and should be added with compile scope based on the persistency option that you choose. These dependencies aren't optional due the lack of support with gradle: [GRADLE-1749](https://issues.gradle.org/browse/GRADLE-1749).
