@@ -4,6 +4,10 @@
 
 As soon as possible. When plan to support Spark 2.x and both Kafka clients: ``0.8.2`` and ``0.10.x``.
 
+## Failed to start a job
+
+If your job is failing with this exception: `Exception in thread "main" java.lang.IncompatibleClassChangeError: class com.netflix.governator.lifecycle.AnnotationFinder has interface org.objectweb.asm.ClassVisitor as super class`, means that you need to set the configuration `spark.driver.userClassPathFirst=true`
+
 ## Adjusting `Stream Batch Interval` and `Consume Max Rate`
 
 We spent a lot of time to set a next setting the optimal balancing the runtime of micro-batches and consumption of kafka messages.
