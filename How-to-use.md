@@ -16,7 +16,7 @@ The tasks to be performed mandatorily need to be annotated with `Task`, otherwis
 ## Hello World
 
 The following is a `Stream` example using ``nightfall-kafka-0_10``:
-First of all the main application to start the container:
+First of all the main application needs to start the container:
 ```java
 @Nightfall(ExecutionMode.STREAM)
 public class KafkaApplicationExample {
@@ -27,7 +27,7 @@ public class KafkaApplicationExample {
 }
 ```
 
-Task example what you want to run:
+Below a task example:
 ```java
 @Task
 @Singleton

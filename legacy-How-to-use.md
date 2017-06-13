@@ -20,7 +20,7 @@ The tasks to be performed mandatorily need to be annotated with `Task`, otherwis
 ## Hello World
 
 The following is a `Stream` example:
-First of all the main application to start the container:
+First of all the main application needs to start the container:
 ```java
 @KafkaSimple
 public class KafkaSimpleTest {

@@ -3,7 +3,6 @@
 - [How to use](how-to-use)
 	- ["Hello World!"](how-to-use#hello-world)
 	- [Dependency injection on Spark jobs](how-to-use#dependency-injection-on-spark-jobs)
-	- [Persistent utilities for RDD consuming](how-to-use#persistent-utilities-for-rdd-consuming)
 	- [Reporter](how-to-use#streaminglistener)
 - [Kafka](kafka)
 - [Customizing](customizing)
