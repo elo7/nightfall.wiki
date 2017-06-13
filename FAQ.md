@@ -1,10 +1,6 @@
 # FAQ
 
-## When Spark 2 will be supported?
-
-As soon as possible. When plan to support Spark 2.x and both Kafka clients: ``0.8.2`` and ``0.10.x``.
-
-## Failed to start a job
+## Failed to start a job with legacy Nightfall: v1.x
 
 If your job is failing with this exception: `Exception in thread "main" java.lang.IncompatibleClassChangeError: class com.netflix.governator.lifecycle.AnnotationFinder has interface org.objectweb.asm.ClassVisitor as super class`, means that you need to set the configuration `spark.driver.userClassPathFirst=true`
 
@@ -18,22 +14,24 @@ The setting that shows up better in most scenarios is a 30-second time interval 
 If you see warnings as the one below you can try to increase the timeout configuration with S3 (``spark.streaming.driver.writeAheadLog.batchingTimeout``), but change it with caution. Also see [Reliability issues with Checkpointing/WAL in Spark Streaming 1.6.0](http://stackoverflow.com/questions/34879092/reliability-issues-with-checkpointing-wal-in-spark-streaming-1-6-0):
 
 ```java
-2016-04-27 11:26:14,974 [WARN ] [JobGenerator] aming.scheduler.ReceivedBlockTracker Exception thrown while writing record: BatchCleanupEvent(ArrayBuffer()) to the WriteAheadLog. java.util.concurrent.TimeoutException: Futures timed out after [5000 milliseconds] 
-	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:219) 
-	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:223) 
-	at scala.concurrent.Await$$anonfun$result$1.apply(package.scala:107) 
-	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:53) 
-	at scala.concurrent.Await$.result(package.scala:107) 
-	at org.apache.spark.streaming.util.BatchedWriteAheadLog.write(BatchedWriteAheadLog.scala:81) 
-	at org.apache.spark.streaming.scheduler.ReceivedBlockTracker.writeToLog(ReceivedBlockTracker.scala:232) 
-	at org.apache.spark.streaming.scheduler.ReceivedBlockTracker.cleanupOldBatches(ReceivedBlockTracker.scala:169) 
-	at org.apache.spark.streaming.scheduler.ReceiverTracker.cleanupOldBlocksAndBatches(ReceiverTracker.scala:223) 
-	at org.apache.spark.streaming.scheduler.JobGenerator.clearCheckpointData(JobGenerator.scala:285) 
-	at org.apache.spark.streaming.scheduler.JobGenerator.org$apache$spark$streaming$scheduler$JobGenerator$$processEvent(JobGenerator.scala:185) 
-	at org.apache.spark.streaming.scheduler.JobGenerator$$anon$1.onReceive(JobGenerator.scala:87) 
-	at org.apache.spark.streaming.scheduler.JobGenerator$$anon$1.onReceive(JobGenerator.scala:86) 
+2016-04-27 11:26:14,974 [WARN ] [JobGenerator] aming.scheduler.ReceivedBlockTracker Exception thrown while writing record: BatchCleanupEvent(ArrayBuffer()) to the WriteAheadLog. java.util.concurrent.TimeoutException: Futures timed out after [5000 milliseconds]
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:219)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:223)
+	at scala.concurrent.Await$$anonfun$result$1.apply(package.scala:107)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:53)
+	at scala.concurrent.Await$.result(package.scala:107)
+	at org.apache.spark.streaming.util.BatchedWriteAheadLog.write(BatchedWriteAheadLog.scala:81)
+	at org.apache.spark.streaming.scheduler.ReceivedBlockTracker.writeToLog(ReceivedBlockTracker.scala:232)
+	at org.apache.spark.streaming.scheduler.ReceivedBlockTracker.cleanupOldBatches(ReceivedBlockTracker.scala:169)
+	at org.apache.spark.streaming.scheduler.ReceiverTracker.cleanupOldBlocksAndBatches(ReceiverTracker.scala:223)
+	at org.apache.spark.streaming.scheduler.JobGenerator.clearCheckpointData(JobGenerator.scala:285)
+	at org.apache.spark.streaming.scheduler.JobGenerator.org$apache$spark$streaming$scheduler$JobGenerator$$processEvent(JobGenerator.scala:185)
+	at org.apache.spark.streaming.scheduler.JobGenerator$$anon$1.onReceive(JobGenerator.scala:87)
+	at org.apache.spark.streaming.scheduler.JobGenerator$$anon$1.onReceive(JobGenerator.scala:86)
 	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:48)
 ```
+
+Also is not recommended to use S3 as checkpoints.
 
 ## Executor stopped by resource manager
 

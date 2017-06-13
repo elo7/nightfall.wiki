@@ -1,21 +1,22 @@
 1. [Dependency Injection](How-it-Works#dependency-injection)
 2. [Bootstrap](How-it-Works#bootstrap)
 3. [Configurations](How-it-Works#configurations)
+3. [Spark Configurations](How-it-Works#spark-configurations)
 
 ## Dependency Injection
 
-Internally Nightfall uses [Netflix Governator](https://github.com/Netflix/governator/wiki) and [Google Guava](https://github.com/google/guava/wiki) to provide the injection, which can only happen at the driver side of a Spar application. Due to serialization of functions is no possible at the time to use injection on a worker.
+Internally Nightfall uses [Netflix Governator](https://github.com/Netflix/governator/wiki) and [Google Guava](https://github.com/google/guava/wiki) to provide the injection, which can only happen at the driver side of a Spark application. Due to serialization of functions is no possible at the time to use injection on a worker.
 
 Nightfall enables the development stage of Guava, so all beans are eagerly created. We do this to avoid problems with lazy initialization with the injected beans.
 
-Also to use a Nightfall all jobs required that ``spark.driver.userClassPathFirst`` is set to true, otherwise expect Nightfall dependency injection won't work.
+The Nightfall jar distributted at maven central contains the ``org.objectweb.asm`` to avoid conflicts with the one used by Spark.
 
 To use Nightfall you just need to annotate your main class with one provider:
 ```java
 import com.elo7.nightfall.di.NightfallApplication;
 import com.elo7.nightfall.di.providers.kafka.KafkaSimple;
 
-@KafkaSimple
+@Nightfall(ExecutionMode.BATCH)
 public class ExampleStreamApplication {
 
     public static void main(String[] args) {
@@ -26,19 +27,17 @@ public class ExampleStreamApplication {
 
 Nightfall flow:
 
-- Bootstrap the application
-- Look for all classes annotated with ``@Task``
-- Run them passing the RDD read from the source provider.
-
-So if you use ``@KafkaSimple``, the kafka provider will create the DStream with kafka as source, Nightfall will look for classes that are annotated with ``@Task`` and that implements ``StreamTaskProcessor``, them, all these classes are executed.
+- Bootstrap the application;
+- Look for all classes annotated with ``@Task``;
+- Added all classes annotated with @ModuleProvider as a Module;
+- Creates the ``SparkSession``;
+- Run the Tasks. At this point a ``SparkSession`` can be injected.
 
 ## Bootstrap
 
-When an Nightfall application starts the run method creates the ``com.google.inject.Injector`` using as a the ``com.elo7.nightfall.di.NightfallBootStrapModule`` as the bootstrap module.
+When an Nightfall application starts the run method creates the [Injector](https://github.com/google/guice/blob/master/core/src/com/google/inject/Injector.java) using the [NightfallBootStrapModule](https://github.com/elo7/nightfall/blob/master/di/src/main/java/com/elo7/nightfall/di/NightfallBootStrapModule.java) as the bootstrap module.
 
-The NightfallBootStrapModule with perform the following tasks:
-* Load properties from sources indicated at the runtime
-* Bind the data provider based on the annotation in the application main class
+The NightfallBootStrapModule loads the properties from sources indicated at the runtime and bind it, so later injection can be performed.
 
 By default Nightfall will scan all classes in the Nightfall package and in the main class package. Classes annotated with ``com.elo7.nightfall.di.Component`` and ``com.elo7.nightfall.di.Task`` are candidates for binding implementations.
 
@@ -57,3 +56,9 @@ Example:
 ```shell
 java -jar MyApplication.jar -e file://file/path.properties
 ```
+
+The class [NightfallConfigurations](https://github.com/elo7/nightfall/blob/master/di/src/main/java/com/elo7/nightfall/di/NightfallConfigurations.java) contains all configurations loaded from your configurations file, and it can be injected whatever class you need.
+
+### Spark Configurations
+
+Any configuration that contains the prefix ``spark.`` will be set on ``SparkConf``, so if you have ``spark.app.name``, Nightfall will set this property on SparkConf. See [Spark Configuration](https://spark.apache.org/docs/latest/configuration.html#spark-properties) for more information.

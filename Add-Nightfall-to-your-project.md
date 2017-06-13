@@ -9,40 +9,45 @@ You can add the Nightfall sub-modules like this:
 </dependency>
 
 ```
-###### Nightfall Cassandra Persistency
+###### Nightfall Kafka 0.10
 ```xml
 <dependency>
     <groupId>com.elo7.nightfall</groupId>
-    <artifactId>nightfall-cassandra</artifactId>
+    <artifactId>nightfall-kafka-0-10</artifactId>
     <version>${nightfall.version}</version>
 </dependency>
 ```
 
-###### Nightfall Relational Cassandra
+###### Nightfall Riposte
 ```xml
 <dependency>
     <groupId>com.elo7.nightfall</groupId>
-    <artifactId>nightfall-relational</artifactId>
+    <artifactId>nightfall-riposte</artifactId>
     <version>${nightfall.version}</version>
 </dependency>
 ```
 
-## Nightfall dependencies
+## Nightfall Provided Dependencies
 ```xml
 <dependency>
     <groupId>org.apache.spark</groupId>
-    <artifactId>spark-core_2.10</artifactId>
-    <version>1.6.1</version>
+    <artifactId>spark-core_2.11</artifactId>
+    <version>2.1.1</version>
 </dependency>
 <dependency>
     <groupId>org.apache.spark</groupId>
-    <artifactId>spark-streaming_2.10</artifactId>
-    <version>1.6.1</version>
+    <artifactId>spark-streaming_2.11</artifactId>
+    <version>2.1.1</version>
 </dependency>
 <dependency>
     <groupId>org.apache.spark</groupId>
-    <artifactId>spark-streaming-kafka_2.10</artifactId>
-    <version>1.6.1</version>
+    <artifactId>spark-streaming-kafka_2.11</artifactId>
+    <version>2.1.1</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.spark</groupId>
+    <artifactId>spark-sql_2.11</artifactId>
+    <version>2.1.1</version>
 </dependency>
 <dependency>
     <groupId>com.google.guava</groupId>
@@ -64,9 +69,23 @@ You can add the Nightfall sub-modules like this:
     <artifactId>governator</artifactId>
     <version>1.12.11</version>
 </dependency>
+```
+
+## Nightfall Provided Dependencies - Kafka 0.10
+```xml
+<dependency>
+    <groupId>org.apache.spark</groupId>
+    <artifactId>spark-streaming-kafka-0-10_2.11</artifactId>
+    <version>2.1.1</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.spark</groupId>
+    <artifactId>spark-sql-kafka-0-10_2.11</artifactId>
+    <version>2.1.1</version>
+</dependency>
 <dependency>
     <groupId>com.datastax.cassandra</groupId>
-    <artifactId>cassandra-driver-core</artifactId>
-    <version>2.1.10</version>
+    <artifactId>spark-cassandra-connector_2.11</artifactId>
+    <version>2.0.2</version>
 </dependency>
 ```
