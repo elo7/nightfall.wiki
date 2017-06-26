@@ -56,6 +56,8 @@ class KafkaExampleTask implements TaskProcessor {
 
 [View source code for Batch](https://github.com/elo7/nightfall/tree/master/examples/src/main/java/com/elo7/nightfall/examples/batch/simple)
 
+Remember to put the ``nightfall.properties`` file into the classpath or set it through the ``-e`` flag when running your job. See [Configurations](How-it-Works#configurations) for more information.
+
 ## Dependency injection on Spark jobs
 To inject dependencies on `Tasks` you just need to annotate the constructor with `@Inject`, just like that:
 ```java
@@ -111,3 +113,22 @@ Any [StreamingListener](https://spark.apache.org/docs/latest/api/java/org/apache
   * Enable it in your properties: ``com.elo7.nightfall.di.providers.reporter.ConsoleReporter=true``
 
 [View source code for ConsoleReporter](https://github.com/elo7/nightfall/tree/master/di/src/main/java/com/elo7/nightfall/di/providers/reporter/ConsoleReporter.java)
+
+### StatsD Reporter
+
+Send metrics about streaming progress to StatsD.
+
+**Configurations**:
+
+ - ``com.elo7.nightfall.di.providers.reporter.statsd.StatsDReporter=true``: enables StatsD reporter;
+ - ``nightfall.statsd.prefix``: prefix for all metrics, required;
+ - ``nightfall.statsd.host``: StatsD host address, required;
+ - ``nightfall.statsd.port``: StatsD host port, default ``8125``;
+ - ``nightfall.statsd.bufferSize``: buffer size for multi metric sending, default ``512``;
+
+ The following metrics are sent to StatsD at query progress:
+
+ - [inputRowsPerSecond](https://spark.apache.org/docs/latest/api/java/org/apache/spark/sql/streaming/StreamingQueryProgress.html#inputRowsPerSecond()): the aggregate (across all sources) rate of data arriving, gauge and roundend to the nearest long value;
+ - [processedRowsPerSecond](https://spark.apache.org/docs/latest/api/java/org/apache/spark/sql/streaming/StreamingQueryProgress.html#processedRowsPerSecond()): the aggregate (across all sources) rate at which Spark is processing data, gauge and roundend to the nearest long value;
+  - [numInputRows](https://spark.apache.org/docs/latest/api/java/org/apache/spark/sql/streaming/StreamingQueryProgress.html#numInputRows()): the aggregate (across all sources) number of records processed in a trigger;
+  - [durationMs](https://spark.apache.org/docs/latest/api/java/org/apache/spark/sql/streaming/StreamingQueryProgress.html#durationMs()): each duration is sent as a timer using its key as metric name with duration appended to the prefix, example: for ``queryPlanning`` the metric sent to StatsD would be ``<STATSD_PREFIX>.duration.queryPlanning:123|ms``.

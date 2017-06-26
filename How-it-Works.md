@@ -45,11 +45,11 @@ By default Nightfall will scan all classes in the Nightfall package and in the m
 
 Nightfall supports three sources of configuration:
 
-- Class path, which will look in the class path for the ``nightfall.properties`` file
-- Local file through the runtime flag ``-e file://file/path.properties``
-- From Zookeeper through the runtime flag ``-e zookeeper://host:port,host2:port/file/path.properties``
+- Class path, which will look in the class path for the ``nightfall.properties`` file, this is the default method for Nightfall to load properties;
+- Local file through the runtime flag ``-e file://file/path.properties``;
+- From Zookeeper through the runtime flag ``-e zookeeper://host:port,host2:port/file/path.properties``.
 
-The file is loaded from the source and all it's properties can be injected using [Governator configuration mapping](https://github.com/Netflix/governator/wiki/Configuration-Mapping#configuration).
+The file is loaded from the source and all it's properties can be injected using [Governator configuration mapping](https://github.com/Netflix/governator/wiki/Configuration-Mapping#configuration). Also note that Nightfall uses ``CompositeConfigurationProvider``, which include all system propreties.
 
 Example:
 
