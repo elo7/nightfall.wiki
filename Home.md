@@ -27,3 +27,9 @@ Learn more about [How It Works](https://github.com/elo7/nightfall/wiki/How-it-Wo
 # Supported versions
 
 Nightfall supports Spark ``2.0`` or higher.
+
+| Nightfall   | Spark |
+|:------------|:-------:|
+| 1.x | 1.6.x |
+| 2.0.0 | 2.0 |
+| 2.1.0 | 2.2 |
