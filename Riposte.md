@@ -15,7 +15,7 @@ You can write any kind of query supported by Spark SQL, for this a table called 
 * **nightfall.riposte.writer.options.**: any configurations that has this prefix will be set as an option of the `DataFrameWritter`.
 * **nightfall.riposte.print_schema**: set this option ``true`` to see schema information.
 
-## Example
+### Example
 
 Below a nightfall.properties example:
 
@@ -44,4 +44,28 @@ The above example uses the following json as data source:
 		"total": 5500
 	}
 }
+```
+
+## Running
+
+Riposte has to running modes: Stream and Batch. We have to separate them due some differences to create a dataset between batches and streams.
+
+Said that, to run a Riposte stream:
+
+```shell
+./bin/spark-submit \
+  --class com.elo7.nightfall.riposte.NightfallRiposte\$Stream \
+  --master local[2] \
+  /path/to/nightfall-riposte-2.1.0-shaded.jar \
+  -e file://path_to_nightfall.properties
+```
+
+And to run a Batch:
+
+```shell
+./bin/spark-submit \
+  --class com.elo7.nightfall.riposte.NightfallRiposte\$Batch \
+  --master local[2] \
+  /path/to/nightfall-riposte-2.1.0-shaded.jar \
+  -e file://path_to_nightfall.properties
 ```
