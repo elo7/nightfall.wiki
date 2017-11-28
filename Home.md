@@ -16,6 +16,7 @@ Nightfall is for:
 - [Streamming Listeners;](https://github.com/elo7/nightfall/wiki/How-to-use#streaminglistener)
 - [StatsD Reporter;](https://github.com/elo7/nightfall/wiki/How-to-use#statsd-reporter)
 - [Kafka Offset Persistency;](https://github.com/elo7/nightfall/wiki/Kafka)
+- [Riposte;](https://github.com/elo7/nightfall/wiki/Riposte)
 
 # What problem does Nightfall solve?
 
