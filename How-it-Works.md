@@ -1,7 +1,9 @@
 1. [Dependency Injection](How-it-Works#dependency-injection)
 2. [Bootstrap](How-it-Works#bootstrap)
 3. [Configurations](How-it-Works#configurations)
-3. [Spark Configurations](How-it-Works#spark-configurations)
+  3.1. [Additional Configurations](How-it-Works#additional-configurations)
+  3.2. [Spark Configurations](How-it-Works#spark-configurations)
+  3.3. [Hive support](How-it-Works#hive-support)
 
 ## Dependency Injection
 
@@ -58,6 +60,32 @@ java -jar MyApplication.jar -e file://file/path.properties
 ```
 
 The class [NightfallConfigurations](https://github.com/elo7/nightfall/blob/master/di/src/main/java/com/elo7/nightfall/di/NightfallConfigurations.java) contains all configurations loaded from your configurations file, and it can be injected whatever class you need.
+
+### Additional Configurations
+
+Nightfall also supports configurations throught command line, and these configurations override any found in the properties file:
+
+Example:
+
+```shell
+java -jar MyApplication.jar -e file://file/path.properties -c "my.conf=foo" -c "my.another=bar"
+```
+
+Properties file content:
+
+```properties
+some=value
+my.conf=default
+my.another=some
+```
+
+The final properties would result in:
+
+```properties
+some=value
+my.conf=foo
+my.another=bar
+```
 
 ### Spark Configurations
 
