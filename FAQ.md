@@ -4,6 +4,10 @@
 
 If your job is failing with this exception: `Exception in thread "main" java.lang.IncompatibleClassChangeError: class com.netflix.governator.lifecycle.AnnotationFinder has interface org.objectweb.asm.ClassVisitor as super class`, means that you need to set the configuration `spark.driver.userClassPathFirst=true`
 
+## Failed to start a job v2.x
+
+If your job is failing with this exception: `Exception in thread "main" java.lang.IncompatibleClassChangeError: class com.netflix.governator.lifecycle.AnnotationFinder has interface org.objectweb.asm.ClassVisitor as super class`, means that you should use the shaded jar of nightfall, see [add Nightfall to your project](add-nightfall-to-your-project) for more information.
+
 ## Adjusting `Stream Batch Interval` and `Consume Max Rate`
 
 We spent a lot of time to set a next setting the optimal balancing the runtime of micro-batches and consumption of kafka messages.

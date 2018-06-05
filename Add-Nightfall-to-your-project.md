@@ -1,30 +1,83 @@
 # Add Nightfall to your project
+We recomend the usage of shaded jars, due to version conflicts of `org.ow2.asm` (5.x of governator and 3.x of spark).
 You can add the Nightfall sub-modules like this:
-###### Nightfall Dependency Injection
+
+#### Nightfall Dependency Injection
+
+Maven:
+
 ```xml
 <dependency>
     <groupId>com.elo7.nightfall</groupId>
     <artifactId>nightfall-di</artifactId>
     <version>${nightfall.version}</version>
+    <classifier>shaded</classifier>
+    <exclusions>
+        <exclusion>
+            <groupId>*</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+    </exclusions>
 </dependency>
-
 ```
-###### Nightfall Kafka 0.10
+
+Gradle:
+```groovy
+    compile ("com.elo7.nightfall:nightfall-di:${nightfall_version}:shaded"){
+        transitive = false
+    }
+```
+
+#### Nightfall Kafka 0.10
+
+Maven:
+
 ```xml
 <dependency>
     <groupId>com.elo7.nightfall</groupId>
     <artifactId>nightfall-kafka-0-10</artifactId>
     <version>${nightfall.version}</version>
+    <classifier>shaded</classifier>
+    <exclusions>
+        <exclusion>
+            <groupId>*</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+    </exclusions>
 </dependency>
 ```
 
-###### Nightfall Riposte
+Gradle:
+```groovy
+    compile ("com.elo7.nightfall:nightfall-kafka-0-10:${nightfall_version}:shaded"){
+        transitive = false
+    }
+```
+
+#### Nightfall Riposte
+
+Maven:
+
 ```xml
 <dependency>
     <groupId>com.elo7.nightfall</groupId>
     <artifactId>nightfall-riposte</artifactId>
     <version>${nightfall.version}</version>
+    <classifier>shaded</classifier>
+    <exclusions>
+        <exclusion>
+            <groupId>*</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+    </exclusions>
 </dependency>
+```
+
+Gradle:
+```groovy
+    compile ("com.elo7.nightfall:nightfall-riposte:${nightfall_version}:shaded"){
+        transitive = false
+    }
 ```
 
 ## Nightfall Provided Dependencies

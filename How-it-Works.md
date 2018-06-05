@@ -9,7 +9,7 @@ Internally Nightfall uses [Netflix Governator](https://github.com/Netflix/govern
 
 Nightfall enables the development stage of Guava, so all beans are eagerly created. We do this to avoid problems with lazy initialization with the injected beans.
 
-The Nightfall jar distributted at maven central contains the ``org.objectweb.asm`` to avoid conflicts with the one used by Spark.
+The Nightfall jar distributted at maven central contains the ``org.objectweb.asm`` shaded to avoid conflicts with the one used by Spark, see [add Nightfall to your project](add-nightfall-to-your-project) for more information.
 
 To use Nightfall you just need to annotate your main class with one provider:
 ```java

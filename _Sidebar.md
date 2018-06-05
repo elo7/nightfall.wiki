@@ -1,6 +1,7 @@
 - [Home](home)
 - [How it works](how-it-works)
 	- [Configurations](how-it-works#configurations)
+	- [Add Nightfall to your project](add-nightfall-to-your-project)
 - [How to use](how-to-use)
 	- ["Hello World!"](how-to-use#hello-world)
 	- [Dependency injection on Spark jobs](how-to-use#dependency-injection-on-spark-jobs)
