@@ -34,3 +34,4 @@ Nightfall supports Spark ``2.0`` or higher.
 | 1.x | 1.6.x |
 | 2.0.0 | 2.0 |
 | 2.1.0 | 2.2 |
+| 2.1.1 | 2.3.1 |
