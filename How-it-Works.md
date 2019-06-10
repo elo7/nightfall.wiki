@@ -89,7 +89,7 @@ my.another=bar
 
 ### Spark Configurations
 
-Any configuration that contains the prefix ``spark.`` will be set in ``SparkConf``, so if you have ``spark.app.name``, Nightfall will set this property on SparkConf. See [Spark Configuration](https://spark.apache.org/docs/latest/configuration.html#spark-properties) for more information.
+Any configuration that contains the prefix ``spark.`` or ``hive.`` will be set in ``SparkConf``, so if you have ``spark.app.name``, Nightfall will set this property on SparkConf. See [Spark Configuration](https://spark.apache.org/docs/latest/configuration.html#spark-properties) for more information.
 
 ### Hive Support
 
