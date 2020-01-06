@@ -5,6 +5,9 @@
 3. [What problem does Nightfall solve?](https://github.com/elo7/nightfall/wiki#what-problem-does-nightfall-solve)
 3. [Supported versions?](https://github.com/elo7/nightfall/wiki#supported-versions)
 
+## **DEPRECATED**
+Nightfall was replaced by other tools that improve the usage in development environments, like [jupyter](https://jupyter.org/) with [Apache Toree](https://toree.apache.org/).
+
 # What is Nightfall?
 
 Welcome to the Nightfall documentation, this project aims to help the development of applications for Spark facilitating the creation of `Streams` and `Batches` jobs, also providing simple configuration for them.
